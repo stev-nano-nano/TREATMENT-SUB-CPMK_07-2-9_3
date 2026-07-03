@@ -1,0 +1,125 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #121212; /* Hitam pekat untuk background halaman */
+    color: #e0e0e0; /* Teks putih keabu-abuan agar nyaman dibaca */
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: #1e1e1e; /* Hitam keabuan untuk kotak utama (card) */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    border: 1px solid #2a2a2a;
+}
+
+h2 {
+    color: #00a8ff; /* Biru terang untuk judul agar kontras dan terbaca */
+    border-bottom: 2px solid #0056b3; /* Garis bawah biru tua */
+    padding-bottom: 8px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #00a8ff;
+}
+
+/* Tampilan Input & Dropdown bertema Gelap dan Biru Tua */
+input, select {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    background-color: #2d2d2d;
+    color: #ffffff;
+    border: 1px solid #0056b3; /* Border biru tua */
+    border-radius: 4px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #00a8ff; /* Border menyala biru terang saat diklik */
+}
+
+/* Tombol Kirim Pengajuan (Biru Tua) */
+button {
+    background-color: #0056b3; /* Biru Tua */
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background-color: #004085; /* Biru lebih gelap saat kursor di atas tombol */
+}
+
+/* Gaya Tabel */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #1e1e1e;
+}
+
+th, td {
+    border: 1px solid #3a3a3a;
+    padding: 12px;
+    text-align: left;
+}
+
+/* Header Tabel (Biru Tua Gelap) */
+th {
+    background-color: #002b5c; 
+    color: #ffffff;
+}
+
+/* Baris tabel selang-seling (Zebra striping) agar data mudah dibaca */
+tr:nth-child(even) {
+    background-color: #252525;
+}
+
+/* Tombol Aksi */
+.btn-edit {
+    background-color: #d39e00; /* Kuning gelap */
+    color: black;
+    padding: 5px 10px;
+    margin-right: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 3px;
+}
+
+.btn-edit:hover {
+    background-color: #b38600;
+}
+
+.btn-hapus {
+    background-color: #bd2130; /* Merah gelap */
+    color: white;
+    padding: 5px 10px;
+    font-size: 14px;
+    border-radius: 3px;
+}
+
+.btn-hapus:hover {
+    background-color: #b21f2d;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: #3a3a3a;
+    margin: 25px 0;
+}

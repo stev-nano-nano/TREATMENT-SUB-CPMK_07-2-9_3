@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Pengajuan</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Tabel Riwayat Pengajuan</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>No (Index)</th>
+                    <th>Nama Pemohon</th>
+                    <th>Jenis Layanan</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="tabelBody">
+                </tbody>
+        </table>
+
+        <br>
+        <a href="index.html" class="btn-link">&larr; Kembali ke Form</a>
+    </div>
+
+    <script>
+        const tabelBody = document.getElementById('tabelBody');
+
+        function renderTabel() {
+            tabelBody.innerHTML = '';
+            let dataPengajuan = JSON.parse(localStorage.getItem('dataPengajuan')) || [];
+
+            if(dataPengajuan.length === 0) {
+                tabelBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Belum ada data pengajuan.</td></tr>`;
+                return;
+            }
+
+            dataPengajuan.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${item.nama}</td>
+                    <td>${item.layanan}</td>
+                    <td>
+                        <button class="btn-hapus" onclick="hapusData(${index})">Hapus</button>
+                    </td>
+                `;
+                tabelBody.appendChild(tr);
+            });
+        }
+
+        window.hapusData = function(index) {
+            if (confirm('Hapus data pengajuan ini?')) {
+                let dataPengajuan = JSON.parse(localStorage.getItem('dataPengajuan')) || [];
+                dataPengajuan.splice(index, 1);
+                localStorage.setItem('dataPengajuan', JSON.stringify(dataPengajuan));
+                renderTabel();
+            }
+        };
+
+        // Jalankan fungsi saat halaman riwayat dibuka
+        renderTabel();
+    </script>
+</body>
+</html>
